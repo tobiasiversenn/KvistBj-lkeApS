@@ -191,10 +191,42 @@ You will see two paramaters, one for the role and one for the token. The role wi
 
 
 <h3>Subnetting explanation</h3>
-The client and server uses a /24 which gives 254 usable addresses <br/>
-The computer uses a /24. The company has 15 desktop computers and 10 laptop computers so 254 usable addresses is a lot but in case the company expands then we have got enough computers/laptops. <br/>
+<table>
+  <thead>
+    <tr>
+      <th>CIDR</th>
+      <th>Total IP addresses</th>
+      <th>Usable IP addresses</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/24</td>
+      <td>256</td>
+      <td>254</td>
+    </tr>
+    <tr>
+      <td>/25</td>
+      <td>128</td>
+      <td>126</td>
+    </tr>
+    <tr>
+      <td>/26</td>
+      <td>64</td>
+      <td>62</td>
+    </tr>
+    <tr>
+      <td>/27</td>
+      <td>32</td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+
+The network and broadcast address take away 2 addresses from the usable addresses. Deciding how large the different networks need to be depends on how many devices there should be for the VLAN.<br/>
+The company is set to expand in the future, which is why some of the VLANS have gotten a few extra addresses, ensuring we have enough room for devices in case of company expansion.<br/>
+The client and server uses a CIDR notation of /24 which gives 254 usable addresses<br/>
 Network printers uses a /27. This gives 30 usable addresses. The company needs 3 network printers, but in case of company expansion, then we have got enough addresses. <br/>
-Servers uses a /27. This gives 30 usable addresses. The company needs 3 servers but again, because of the expansion we have set some extra addresses. <br/>
 IP phones uses a /26. This gives 62 usable host addresses. The company needs 12 IP phones, but in case the company expands, then we have got enough host addresses. <br/>
 
 <h3>Documentation of the Ubuntu Server installation and configuration on VLAN 571.</h3>
