@@ -118,7 +118,7 @@ You will see two paramaters, one for the role and one for the token. The role wi
 
 <h2>CDS.infrastructure documentation</h2>
 
-<h3>Ip adress assignment, Division of the company’s network into appropriate logical networks.</h3>
+<h3>Ip address assignment, Division of the company’s network into appropriate logical networks.</h3>
 <table>
   <thead>
     <tr>
