@@ -5,7 +5,8 @@ CDS.security – Submission requirements
 2. Download this project KviestBjalkeAps<br>
 3. Open it in a code IDE (like Rider or Webstorm)<br/>
 4. Open a terminal from the project root directory (KvistBjælkeApS), where root directory means not going into any sub folders<br/>
-5. Inside the terminal, type <code>docker compose up --build</code>
+5. Inside the terminal, type <code>docker compose up --build</code> <br/>
+6. After the frontend and backend container have been created, open the frontend container and the website should open
 
 
 <h2>Description of the developed login platform.</h2>
