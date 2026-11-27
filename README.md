@@ -1,13 +1,15 @@
-CDS.security – Submission requirements
+<h1>CDS.security and CDS.infrastructure compulsory assignment</h1>
 
 <h1>To run the program </h1>
 1. Install docker desktop <br/>
-2. Download this project KviestBjalkeAps<br>
-3. Open it in a code IDE (like Rider or Webstorm)<br/>
-4. Open a terminal from the project root directory (KvistBjælkeApS), where root directory means not going into any sub folders<br/>
-5. Inside the terminal, type <code>docker compose up --build</code> <br/>
-6. After the frontend and backend container have been created, open the frontend container and the website should open
+2. Open Docker Desktop (Must be open when building the containers during step 6, otherwise it might cause conflicts or code compilation errors)<br/>
+3. Download this project KviestBjalkeAps<br>
+4. Open the project in a code IDE (like Rider or Webstorm)<br/>
+5. Open a terminal from the project root directory (KvistBjælkeApS), where root directory means not going into any sub folders<br/>
+6. Inside the terminal, type <code>docker compose up --build</code> <br/>
+7. After the frontend and backend container have been created, open the frontend container and the website should open
 
+<h2>Security documentation</h2>
 
 <h2>Description of the developed login platform.</h2>
 The login platform includes a platform where the user enters a username and password and then the user is redirected to either the page for users, admins or superusers depending on whether the login is from a user, superuser or admin. The user must log in with a valid username and password in order to access these pages.
@@ -102,52 +104,113 @@ After that is done, the code calls a method from the Argon2PasswordHasher to che
 What this does is that we split the HashedPassword stored from the database to that user where there is a ".". The "." seperates the hash and salt so we can now store the salt as a variable. We need to do this because we should not call the method to create a new salt because every new salt generated will be random. So we then call HashPassword(password, salt); and store it in a variable string hashedPasswordForGivenPassword. This will hash the password that the user entered and use the salt to the PasswordHash already found in the database for that user. We then check whether the newly Hashed password is the same as the hashed password stored in the database for that user. If it is, we return true, otherwise false. 
 
 <h3>Tokens</h3>
-Tokens are also used for the application. Token generation is also used. When a user, superuser or admin logs in with an actual account from the database, with valid credentials, then they are generated a token. When the user logs out of the application, then that token is removed. The token can be found in the browsers sessionStorage when logged in by pressing control + shift + i 
+Tokens are used for the application. When a user, superuser or admin logs in with an actual account from the database, with valid credentials, then they are generated a token. When the user logs out of the application, then that token is removed. The token can be found in the browsers sessionStorage this way: <br/> <br/>
 
-
-CDS.infrastructure – Submission requirements
-Your submission must include:
-1.	IP addressing plan for Kvist & Bjælke ApS.
-
-Ip adress assignment
-Division of the company’s network into appropriate logical networks.
-Client - VLAN 570 - 10.5.70.0/24
-Server - VLAN 571 - 10.5.71/24
-Computers - VLAN 572 - 10.5.72/24
-Network printers - VLAN 573 - 10.5.73/27
-Servers - VLAN 574 - 10.5.74/27
-IP Phones - VLAN 575 - 10.5.75/26
-Wireless access points - VLAN 576 - 10.5.76/27
-Surveillance cameras - VLAN 577 - 10.5.77/27
-Network Equipment - VLAN 578 - 10.5.78/24 
-Guest devices - VLAN 579 - 10.5.79/24
-
-Static IP addresses: Server, Network printer, Wireless access points, surveillance cameras, servers
-DHCP: Client, computers, IP phones, Guest devices 
+1. Log in to the application with a valid account <br/>
+2. Press <code>Control + Shift + I</code> <br/>
+3. Next to the network tab, press on the <code> >> </code>, and then select <code>Application</code> <br/>
+4. Double tap on <code>Session storage</code> <br/>
+5. Open the session that pops up <br/>
+You will see two paramaters, one for the role and one for the token. The role will be equal to either <code>user</code>, <code>superuser</code> or <code>admin</code> depending on what role your account is tied to. You will also see a token parameter which is the token that was generated for your account.
+<img width="959" height="473" alt="image" src="https://github.com/user-attachments/assets/2862fecf-e91e-4391-adda-8edac2d7cbdb" />
 
 
 
-2.	Brief documentation demonstrating subnetting.
-The client and server uses a /24 which gives 254 usable addresses 
-The computer uses a /24. The company has 15 desktop computers and 10 laptop computers so 254 usable addresses is a lot but in case the company expands then we have got enough computers/laptops
-Network printers uses a /27. This gives 30 usable addresses. The company needs 3 network printers, but in case of company expansion, then we have got enough addresses. 
-Servers uses a /27. This gives 30 usable addresses. The company needs 3 servers but again, because of the expansion we have set some extra addresses. 
-IP phones uses a /26. This gives 62 usable host addresses. The company needs 12 IP phones, but in case the company expands, then we have got enough host addresses.
+<h2>CDS.infrastructure documentation</h2>
 
-3. Network diagram illustrating the company’s proposed infrastructure.
-4. Documentation of the Ubuntu Server installation and configuration on VLAN 571.
-5. Documentation of the Docker installation and deployment of the login platform.
-6. Documentation of the client machine on VLAN 570.
-7. Documentation demonstrating communication between the client and the login platform.
-8. Brief description of any challenges encountered and how they were resolved.
+<h3>Ip adress assignment, Division of the company’s network into appropriate logical networks.</h3>
+<table>
+  <thead>
+    <tr>
+      <th>VLAN</th>
+      <th>Name</th>
+      <th>Network</th>
+      <th>Devices</th>
+      <th>Addressing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>570</td>
+      <td>Client</td>
+      <td>10.5.70.0/24</td>
+      <td>15 desktop computers, 10 laptop computers</td>
+      <td>DHCP</td>
+    </tr>
+    <tr>
+      <td>571</td>
+      <td>Server</td>
+      <td>10.5.71.0/24</td>
+      <td>3 servers</td>
+      <td>Static</td>
+    </tr>
+    <tr>
+      <td>572</td>
+      <td>Network printers</td>
+      <td>10.5.73.0/27</td>
+      <td>3 network printers</td>
+      <td>Static</td>
+    </tr>
+    <tr>
+      <td>573</td>
+      <td>IP Phones</td>
+      <td>10.5.75.0/26</td>
+      <td>12 IP Phones</td>
+      <td>DHCP</td>
+    </tr>
+    <tr>
+      <td>574</td>
+      <td>Wireless access points</td>
+      <td>10.5.76.0/27</td>
+      <td>4 Wireless access points</td>
+      <td>Static</td>
+    </tr>
+    <tr>
+      <td>575</td>
+      <td>Surveillance cameras</td>
+      <td>10.5.77.0/27</td>
+      <td>6 IP based video surveillance cameras</td>
+      <td>Static</td>
+    </tr>
+    <tr>
+      <td>576</td>
+      <td>Network Equipment</td>
+      <td>10.5.78.0/24</td>
+      <td>As required</td>
+      <td>Static</td>
+    </tr>
+    <tr>
+      <td>577</td>
+      <td>Guest devices</td>
+      <td>10.5.79.0/24</td>
+      <td>Variable</td>
+      <td>DHCP</td>
+    </tr>
+  </tbody>
+</table>
 
-Final reflection
-Conclude your submission with a brief overall reflection on the assignment.
-Consider questions such as:
 
-• How are security and infrastructure interconnected?
+<h3>Subnetting explanation</h3>
+The client and server uses a /24 which gives 254 usable addresses <br/>
+The computer uses a /24. The company has 15 desktop computers and 10 laptop computers so 254 usable addresses is a lot but in case the company expands then we have got enough computers/laptops. <br/>
+Network printers uses a /27. This gives 30 usable addresses. The company needs 3 network printers, but in case of company expansion, then we have got enough addresses. <br/>
+Servers uses a /27. This gives 30 usable addresses. The company needs 3 servers but again, because of the expansion we have set some extra addresses. <br/>
+IP phones uses a /26. This gives 62 usable host addresses. The company needs 12 IP phones, but in case the company expands, then we have got enough host addresses. <br/>
+
+<h3>Documentation of the Ubuntu Server installation and configuration on VLAN 571.</h3>
+
+
+<h3>Documentation of the Docker installation and deployment of the login platform.</h3>
+
+<h3>Documentation of the client machine on VLAN 570.</h3>
+
+<h3>Documentation demonstrating communication between the client and the login platform.</h3>
+
+<h3>Challenges encountered and how they were resolved.</h3>
+
+<h3>How are security and infrastructure interconnected?</h3><br/>
 The two subjects are interconnected in the way that the security subject manages the security of the login platform, by implementing the security features authorization, authentication, password hashing and token generation. The infrastructure subject makes it possible to host the application with Docker and to run the application via Ubuntu Server. 
 
-• What technical challenges did you encounter?
-• What did you learn about deploying an application on a server?
-• What would you do differently if the solution were to be deployed in a real company?
+<h3>Technical challenges</h3>
+<h3>What did you learn about deploying an application on a server?</h3>
+<h3>What would you do differently if the solution were to be deployed in a real company?</h3>
