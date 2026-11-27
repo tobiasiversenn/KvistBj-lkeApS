@@ -1,28 +1,54 @@
 CDS.security – Submission requirements
 
-To run the program 
-Install docker desktop and in the project root directory (KvistBjælkeApS) open the terminal and type docker compose up --build
+<h1>To run the program </h1>
+1. Install docker desktop <br/>
+2. Download this project KviestBjalkeAps<br>
+3. Open it in a code IDE (like Rider or Webstorm)<br/>
+4. Open a terminal from the project root directory (KvistBjælkeApS), where root directory means not going into any sub folders<br/>
+5. Inside the terminal, type <code>docker compose up --build</code>
 
-Your submission must include:
-1.	Description of the developed login platform.
+
+<h2>Description of the developed login platform.</h2>
 The login platform includes a platform where the user enters a username and password and then the user is redirected to either the page for users, admins or superusers depending on whether the login is from a user, superuser or admin. The user must log in with a valid username and password in order to access these pages.
-You can login to the application with the following accounts to test the application:
+You can login to the application with the following accounts to test the application: 
+<br/>
+<br/>
+<table>
+<thead>
+<tr>
+  <th>Username</th>
+  <th>Password</th>
+  <th>Role</th>
+</tr>  
+</thead>
 
-<br> Username: "James" 
-<br> Password: "password"
-<br> Role: User
+  <tbody>
+<tr>
+  <td>James</td>
+  <td>password</td>
+  <td>User</td>
+</tr>
 
-<br> Username: "Kyle"
-<br> Password: "password"
-<br> Role: Superuser
+  <tr>
+    <td>Kyle</td>
+    <td>password</td>
+    <td>Superuser</td>
+  </tr>
 
-<br> Username: "Xenia"
-<br> Password: "password"
-<br> Role: Admin
+  <tr>
+    <td>Xenia</td>
+    <td>password</td>
+    <td>Admin</td>
+  </tr>
+
+  
+  </tbody>
+</table>
+
 
 Whenever you close the program, the database resets so that these accounts can be used to log in to the system again in case they were deleted under the administration panels in the program. Additional accounts with the ability to log in to the program can be found in the Program.cs file under the API project.
 The GUI to the application of the loginpage, userpage, adminpage and superuserpage looks as follows: 
-Loginpage: 
+Loginpage:
 <img width="2559" height="1264" alt="image" src="https://github.com/user-attachments/assets/b0b81b92-5b98-4709-8348-cca1e1a126a8" />
 
 Userpage: 
@@ -35,16 +61,15 @@ Superuserpage:
 <img width="2559" height="1256" alt="image" src="https://github.com/user-attachments/assets/d666bcf8-ee9c-4588-8054-b9ec810073cb" />
 
 
-
-3. Documentation of the implemented security features, together with alternatives you find
-along the way.
-
-The login platform includes security features such as authorization, authentication, password hashing and token generation. 
-Authentication is used to check that when a user logs in, then the users username and password should match an exisiting user found in the database.
+<h2>Security features</h2>
+The login platform includes security features such as authorization, authentication, password hashing and the use of tokens. 
+<h3>Authentication</h3>
+Authentication is used to check that when a user logs in, that the users username and password should match an exisiting user found in the database.
 
 <img width="1055" height="293" alt="image" src="https://github.com/user-attachments/assets/331a0e65-63dd-4b70-8d54-f2ea7737227d" />
 This is used for example here in the LoginController. If no user is found with that username and password, then the program returns Unauthorized which means the login wasn't a successful login
 
+<h3>Authorization</h3>
 Authorization is used so only users with the right roles should be able to access specific pages. For example if you log in to the application with a user account, then you are not able to access the admin page, since you have only the User role and not the admin role.
 This is used in all the backend controller endpoints. For example, at the top of the admin controller, there is this setting 
 
@@ -52,8 +77,8 @@ This is used in all the backend controller endpoints. For example, at the top of
 
 This does so the user must have the admin role in order to access this.
 
-
-Password hashing is used so users passwords are not stored as plain text in the database, but instead they are hashed. This is great so if the database gets compromised then all the passwords will not be directly available, they will instead be in a different format so they are useless information for the person that gains access to the database.
+<h3>Password hashing</h3>
+Password hashing is used so passwords are not stored as plain text in the database, but instead they are hashed. This is great so if the database gets compromised then all the passwords will not be directly available, they will instead be in an encrypted format so they are useless information for the person that gains access to the database.
 When retrieving all the usernames and passwords from the database, you can see that the passwords are hashed. The passwords are hashed in the way that they are concatenated by a hash and a salt. The part before the "." in the passwordhash is the hash and the part after the "." is the salt.
 <img width="590" height="350" alt="image" src="https://github.com/user-attachments/assets/ccd642d6-4e8c-46da-bae1-c73f49911548" />
 
@@ -75,9 +100,8 @@ After that is done, the code calls a method from the Argon2PasswordHasher to che
 
 What this does is that we split the HashedPassword stored from the database to that user where there is a ".". The "." seperates the hash and salt so we can now store the salt as a variable. We need to do this because we should not call the method to create a new salt because every new salt generated will be random. So we then call HashPassword(password, salt); and store it in a variable string hashedPasswordForGivenPassword. This will hash the password that the user entered and use the salt to the PasswordHash already found in the database for that user. We then check whether the newly Hashed password is the same as the hashed password stored in the database for that user. If it is, we return true, otherwise false. 
 
-
-Token generation is also used. This does so when a user logs in with valid credentials then they get a token that can be found in the browsers sessionStorage. Tokens are used for many applications worldwide and is a good security feature. 
-
+<h3>Tokens</h3>
+Tokens are also used for the application. Token generation is also used. When a user, superuser or admin logs in with an actual account from the database, with valid credentials, then they are generated a token. When the user logs out of the application, then that token is removed. The token can be found in the browsers sessionStorage when logged in by pressing control + shift + i 
 
 
 CDS.infrastructure – Submission requirements
