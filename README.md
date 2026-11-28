@@ -229,14 +229,34 @@ The client and server uses a CIDR notation of /24 which gives 254 usable address
 Network printers uses a /27. This gives 30 usable addresses. The company needs 3 network printers, but in case of company expansion, then we have got enough addresses. <br/>
 IP phones uses a /26. This gives 62 usable host addresses. The company needs 12 IP phones, but in case the company expands, then we have got enough host addresses. <br/>
 
-<h3>Documentation of the Ubuntu Server installation and configuration on VLAN 571.</h3>
+<h3>Documentation of the Ubuntu Desktop installation</h3>
+<img width="1056" height="790" alt="image" src="https://github.com/user-attachments/assets/c14180b2-3e9e-4a56-9bcf-d2f4059f554b" />
+<img width="1918" height="1129" alt="image" src="https://github.com/user-attachments/assets/cf53d511-f7f3-473b-8eea-a82452526b73" />
 
 
 <h3>Documentation of the Docker installation and deployment of the login platform.</h3>
+Docker was installed on the virtual machine using these commands in the Ubuntu Desktop terminal on the virtual machine<br/>
+<code>sudo apt upgrade</code><br/>
+<code>sudo apt install docker.io</code><br/>
+<code>sudo systemctl start docker</code><br/>
+<code>sudo systemctl enable docker</code><br/><br/>
 
-<h3>Documentation of the client machine on VLAN 570.</h3>
 
-<h3>Documentation demonstrating communication between the client and the login platform.</h3>
+Subsequently, the KvistBjaelkeApS application was deployed with these commands: <br/>
+<code>git clone https://github.com/tobiasiversenn/KvistBj-lkeApS</code><br/>
+<code>cd KvistBj-lkeApS</code><br/>
+<code>sudo apt install -y docker-compose-v2</code><br/>
+<code>sudo docker compose up --build</code><br/>
+
+<img width="1018" height="760" alt="image" src="https://github.com/user-attachments/assets/bdbbca1e-aea3-4438-8a76-d694896fa3f4" />
+<img width="948" height="513" alt="image" src="https://github.com/user-attachments/assets/a42d5eb2-4cae-43c5-aad3-2d6c73971ea5" />
+<img width="1020" height="760" alt="image" src="https://github.com/user-attachments/assets/bff74fd7-cb76-429e-86c6-b7154fcf1577" />
+<img width="1012" height="762" alt="image" src="https://github.com/user-attachments/assets/45bee967-46f6-4162-97b4-002a635966bf" />
+<img width="1024" height="763" alt="image" src="https://github.com/user-attachments/assets/2c8d9908-aac4-4d77-bc9a-e21f863049e7" />
+<img width="1018" height="762" alt="image" src="https://github.com/user-attachments/assets/4d8017a8-5567-454f-aefa-e7ee9730cb52" />
+<img width="1015" height="757" alt="image" src="https://github.com/user-attachments/assets/5a75f6e7-c695-4530-b867-c3cabd9cab60" />
+
+
 
 <h3>Challenges encountered and how they were resolved.</h3>
 There were some challenges during the setup of the Virtual Machine where 2 problems occured. One of the problems was an error when trying to install Ubuntu Desktop on the virtual machine where this error occured "vmwgfx seems to be running on an unsupported hypervisor. vmwgfx This configuration is likely broken. vmwgfx Please switch to a supported graphics device to avoid problems." This issue was resolved by adding more video memory, up to 60 gb of video memory and also changing the graphics controller from VMSVGA to VBoxSVGA <br/>
@@ -245,5 +265,3 @@ Another challenge was that after this first challenge was fixed then when trying
 <h3>How are security and infrastructure interconnected?</h3><br/>
 The two subjects are interconnected in the way that the security subject manages the security of the login platform, by implementing the security features authorization, authentication, password hashing and the use of tokens. The infrastructure subject makes it possible to host the application with Docker and to run the application via Ubuntu Desktop. 
 
-<h3>What did you learn about deploying an application on a server?</h3> <br/>
-<h3>What would you do differently if the solution were to be deployed in a real company?</h3>
