@@ -239,10 +239,11 @@ IP phones uses a /26. This gives 62 usable host addresses. The company needs 12 
 <h3>Documentation demonstrating communication between the client and the login platform.</h3>
 
 <h3>Challenges encountered and how they were resolved.</h3>
+There were some challenges during the setup of the Virtual Machine where 2 problems occured. One of the problems was an error when trying to install Ubuntu Desktop on the virtual machine where this error occured "vmwgfx seems to be running on an unsupported hypervisor. vmwgfx This configuration is likely broken. vmwgfx Please switch to a supported graphics device to avoid problems." This issue was resolved by adding more video memory, up to 60 gb of video memory and also changing the graphics controller from VMSVGA to VBoxSVGA <br/>
+Another challenge was that after this first challenge was fixed then when trying to install Ubuntu Desktop on the virtual machine, the screen would sometimes go black and at other times the ubuntu logo would pop up and trying to install but it would not install and it would end up freezing. This was resolved by changing the cores of the virtual machine from 2 to 4. After these 2 changes, ubuntu desktop was installed successfully on the virtual machine.
 
 <h3>How are security and infrastructure interconnected?</h3><br/>
-The two subjects are interconnected in the way that the security subject manages the security of the login platform, by implementing the security features authorization, authentication, password hashing and token generation. The infrastructure subject makes it possible to host the application with Docker and to run the application via Ubuntu Server. 
+The two subjects are interconnected in the way that the security subject manages the security of the login platform, by implementing the security features authorization, authentication, password hashing and the use of tokens. The infrastructure subject makes it possible to host the application with Docker and to run the application via Ubuntu Desktop. 
 
-<h3>Technical challenges</h3>
-<h3>What did you learn about deploying an application on a server?</h3>
+<h3>What did you learn about deploying an application on a server?</h3> <br/>
 <h3>What would you do differently if the solution were to be deployed in a real company?</h3>
