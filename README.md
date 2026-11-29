@@ -111,7 +111,7 @@ Tokens are used for the application. When a user, superuser or admin logs in wit
 3. Next to the network tab, press on the <code> >> </code>, and then select <code>Application</code> <br/>
 4. Double tap on <code>Session storage</code> <br/>
 5. Open the session that pops up <br/>
-You will see two paramaters, one for the role and one for the token. The role will be equal to either <code>user</code>, <code>superuser</code> or <code>admin</code> depending on what role your account is tied to. You will also see a token parameter which is the token that was generated for your account.
+You will see two parameters, one for the role and one for the token. The role will be equal to either <code>user</code>, <code>superuser</code> or <code>admin</code> depending on what role your account is tied to. You will also see a token parameter which is the token that was generated for your account.
 <img width="959" height="473" alt="image" src="https://github.com/user-attachments/assets/2862fecf-e91e-4391-adda-8edac2d7cbdb" />
 
 
@@ -147,42 +147,42 @@ You will see two paramaters, one for the role and one for the token. The role wi
     <tr>
       <td>572</td>
       <td>Network printers</td>
-      <td>10.5.73.0/27</td>
+      <td>10.5.72.0/27</td>
       <td>3 network printers</td>
       <td>Static</td>
     </tr>
     <tr>
       <td>573</td>
       <td>IP Phones</td>
-      <td>10.5.75.0/26</td>
+      <td>10.5.73.0/26</td>
       <td>12 IP Phones</td>
       <td>DHCP</td>
     </tr>
     <tr>
       <td>574</td>
       <td>Wireless access points</td>
-      <td>10.5.76.0/27</td>
+      <td>10.5.74.0/27</td>
       <td>4 Wireless access points</td>
       <td>Static</td>
     </tr>
     <tr>
       <td>575</td>
       <td>Surveillance cameras</td>
-      <td>10.5.77.0/27</td>
+      <td>10.5.75.0/27</td>
       <td>6 IP based video surveillance cameras</td>
       <td>Static</td>
     </tr>
     <tr>
       <td>576</td>
       <td>Network Equipment</td>
-      <td>10.5.78.0/24</td>
+      <td>10.5.76.0/24</td>
       <td>As required</td>
       <td>Static</td>
     </tr>
     <tr>
       <td>577</td>
       <td>Guest devices</td>
-      <td>10.5.79.0/24</td>
+      <td>10.5.77.0/24</td>
       <td>Variable</td>
       <td>DHCP</td>
     </tr>
